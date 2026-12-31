@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emotion Analyzer</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14213d;--muted:#596579;--line:#d8dee8;--bg:#f4f6fa;--accent:#2447b8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'IBM Plex Sans',system-ui,sans-serif}
+header{background:var(--ink);color:#fff;padding:28px 20px}
+.wrap{max-width:960px;margin:auto}
+h1{margin:0;font-size:28px;font-weight:600}
+header p{margin:4px 0 0;color:#c3cce0}
+main{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:24px 20px;align-items:start}
+@media(max-width:720px){main{grid-template-columns:1fr}}
+section{background:#fff;border:1px solid var(--line);border-radius:8px;padding:24px}
+h2{font-size:18px;font-weight:600;margin:0 0 12px}
+textarea{width:100%;min-height:150px;font:inherit;padding:12px;border:1px solid var(--line);border-radius:6px;resize:vertical}
+button{font:500 15px inherit;font-family:inherit;cursor:pointer;border-radius:6px;border:1px solid var(--line);background:#fff;color:var(--ink);padding:6px 12px}
+#go{background:var(--accent);border-color:var(--accent);color:#fff;padding:10px 20px;margin:12px 0 20px}
+.examples{display:flex;flex-wrap:wrap;gap:8px}
+:focus-visible{outline:3px solid #7d9bf5;outline-offset:2px}
+#verdict{font-size:30px;font-weight:600;text-transform:capitalize}
+#note,footer{color:var(--muted);font-size:14px}
+.row{display:grid;grid-template-columns:80px 1fr 56px;gap:12px;align-items:center;margin-top:12px}
+.row span:first-child{text-transform:capitalize}
+.row span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.bar{height:8px;background:#e9edf4;border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:#9aa8c4}
+.row:first-child .bar i{background:var(--accent)}
+#words{margin-top:20px;border-top:1px solid var(--line);padding-top:16px}
+#words b{display:inline-block;font-weight:500;background:#e8edfb;border-radius:4px;padding:2px 10px;margin:6px 6px 0 0}
+footer{padding:0 20px 32px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Emotion Analyzer</h1>
+  <p>Classifies English text into six emotions: joy, sadness, anger, fear, love and surprise.</p>
+</div></header>
+<main class="wrap">
+  <section>
+    <h2><label for="text">Text to analyze</label></h2>
+    <textarea id="text" placeholder="Example: I feel so lucky to have someone who cares about me"></textarea>
+    <button id="go">Analyze text</button>
+    <div>Try an example</div>
+    <div class="examples">
+      <button data-t="i feel so lucky to have someone who cares about me">Gratitude</button>
+      <button data-t="i cannot believe they remembered my birthday i feel amazed">Surprise</button>
+      <button data-t="i love him but he makes me so furious">Mixed feelings</button>
+    </div>
+  </section>
+  <section aria-live="polite">
+    <h2>Result</h2>
+    <div id="verdict"></div>
+    <div id="note">Enter a sentence to see its emotion scores.</div>
+    <div id="scores"></div>
+    <div id="words" hidden></div>
+  </section>
+</main>
+<footer class="wrap">Disclaimer: predictions are automated estimates and may be wrong. Do not use them to judge a person's mental health.</footer>
+<script>
+const $ = id => document.getElementById(id);
+
+async function analyze() {
+  const text = $('text').value.trim();
+  $('verdict').textContent = '';
+  $('scores').innerHTML = '';
+  $('words').hidden = true;
+  if (!text) return $('note').textContent = 'Enter a sentence first.';
+  $('note').textContent = 'Analyzing…';
+  try {
+    const res = await fetch('/predict', {method: 'POST',
+      headers: {'Content-Type': 'application/json'}, body: JSON.stringify({text})});
+    const data = await res.json();
+    if (!res.ok) return $('note').textContent = data.error;
+    const [name, p] = data.scores[0];
+    $('verdict').textContent = name;
+    $('note').textContent = p < 0.5 ? 'Low confidence: the model is unsure about this one.' : `Model score: ${Math.round(p * 100)}%`;
+    $('scores').innerHTML = data.scores.map(([n, v]) =>
+      `<div class="row"><span>${n}</span><div class="bar"><i style="width:${v * 100}%"></i></div><span>${(v * 100).toFixed(1)}%</span></div>`).join('');
+    if (data.words.length) {
+      $('words').innerHTML = 'Words that influenced this result<br>' + data.words.map(w => `<b>${w}</b>`).join('');
+      $('words').hidden = false;
+    }
+  } catch {
+    $('note').textContent = 'Cannot reach the server. Check that app.py is running.';
+  }
+}
+
+$('go').onclick = analyze;
+document.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { $('text').value = b.dataset.t; analyze(); });
+</script>
+</body>
+</html>

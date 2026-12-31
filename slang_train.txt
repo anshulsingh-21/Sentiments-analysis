@@ -1,0 +1,432 @@
+nice;joy
+nice bro;joy
+that is nice;joy
+great;joy
+great bro;joy
+that is great;joy
+awesome;joy
+awesome bro;joy
+that is awesome;joy
+yay;joy
+yay bro;joy
+that is yay;joy
+woohoo;joy
+woohoo bro;joy
+that is woohoo;joy
+lets go;joy
+lets go bro;joy
+that is lets go;joy
+lit;joy
+lit bro;joy
+that is lit;joy
+cool;joy
+cool bro;joy
+that is cool;joy
+sweet;joy
+sweet bro;joy
+that is sweet;joy
+superb;joy
+superb bro;joy
+that is superb;joy
+amazing;joy
+amazing bro;joy
+that is amazing;joy
+yesss;joy
+yesss bro;joy
+that is yesss;joy
+haha;joy
+haha bro;joy
+that is haha;joy
+lol;joy
+lol bro;joy
+that is lol;joy
+w;joy
+w bro;joy
+that is w;joy
+best day ever;joy
+best day ever bro;joy
+that is best day ever;joy
+so good;joy
+so good bro;joy
+that is so good;joy
+dope;joy
+dope bro;joy
+that is dope;joy
+fantastic;joy
+fantastic bro;joy
+that is fantastic;joy
+hurray;joy
+hurray bro;joy
+that is hurray;joy
+im hyped;joy
+im hyped bro;joy
+that is im hyped;joy
+good vibes;joy
+good vibes bro;joy
+that is good vibes;joy
+mast;joy
+mast bro;joy
+that is mast;joy
+yippee;joy
+yippee bro;joy
+that is yippee;joy
+sad;sadness
+sad bro;sadness
+that is sad;sadness
+sed;sadness
+sed bro;sadness
+that is sed;sadness
+crying;sadness
+crying bro;sadness
+that is crying;sadness
+im crying;sadness
+im crying bro;sadness
+that is im crying;sadness
+meh;sadness
+meh bro;sadness
+that is meh;sadness
+rip;sadness
+rip bro;sadness
+that is rip;sadness
+oof;sadness
+oof bro;sadness
+that is oof;sadness
+big sad;sadness
+big sad bro;sadness
+that is big sad;sadness
+feeling low;sadness
+feeling low bro;sadness
+that is feeling low;sadness
+so down;sadness
+so down bro;sadness
+that is so down;sadness
+heartbroken;sadness
+heartbroken bro;sadness
+that is heartbroken;sadness
+miss you;sadness
+miss you bro;sadness
+that is miss you;sadness
+worst day;sadness
+worst day bro;sadness
+that is worst day;sadness
+depressing;sadness
+depressing bro;sadness
+that is depressing;sadness
+unhappy;sadness
+unhappy bro;sadness
+that is unhappy;sadness
+not happy;sadness
+not happy bro;sadness
+that is not happy;sadness
+not good;sadness
+not good bro;sadness
+that is not good;sadness
+not great;sadness
+not great bro;sadness
+that is not great;sadness
+hurts;sadness
+hurts bro;sadness
+that is hurts;sadness
+lonely;sadness
+lonely bro;sadness
+that is lonely;sadness
+sigh;sadness
+sigh bro;sadness
+that is sigh;sadness
+this sucks;sadness
+this sucks bro;sadness
+that is this sucks;sadness
+upset;sadness
+upset bro;sadness
+that is upset;sadness
+feel empty;sadness
+feel empty bro;sadness
+that is feel empty;sadness
+angry;anger
+angry bro;anger
+that is angry;anger
+mad;anger
+mad bro;anger
+that is mad;anger
+wtf;anger
+wtf bro;anger
+that is wtf;anger
+so annoying;anger
+so annoying bro;anger
+that is so annoying;anger
+annoyed;anger
+annoyed bro;anger
+that is annoyed;anger
+i hate this;anger
+i hate this bro;anger
+that is i hate this;anger
+hate it;anger
+hate it bro;anger
+that is hate it;anger
+pissed;anger
+pissed bro;anger
+that is pissed;anger
+pissed off;anger
+pissed off bro;anger
+that is pissed off;anger
+furious;anger
+furious bro;anger
+that is furious;anger
+irritating;anger
+irritating bro;anger
+that is irritating;anger
+shut up;anger
+shut up bro;anger
+that is shut up;anger
+fed up;anger
+fed up bro;anger
+that is fed up;anger
+seriously again;anger
+seriously again bro;anger
+that is seriously again;anger
+bruh stop;anger
+bruh stop bro;anger
+that is bruh stop;anger
+so frustrating;anger
+so frustrating bro;anger
+that is so frustrating;anger
+done with this;anger
+done with this bro;anger
+that is done with this;anger
+get lost;anger
+get lost bro;anger
+that is get lost;anger
+rubbish;anger
+rubbish bro;anger
+that is rubbish;anger
+trash service;anger
+trash service bro;anger
+that is trash service;anger
+useless;anger
+useless bro;anger
+that is useless;anger
+ugh;anger
+ugh bro;anger
+that is ugh;anger
+rage;anger
+rage bro;anger
+that is rage;anger
+not cool;anger
+not cool bro;anger
+that is not cool;anger
+love you;love
+love you bro;love
+that is love you;love
+luv u;love
+luv u bro;love
+that is luv u;love
+ily;love
+ily bro;love
+that is ily;love
+love it;love
+love it bro;love
+that is love it;love
+adore you;love
+adore you bro;love
+that is adore you;love
+my love;love
+my love bro;love
+that is my love;love
+so sweet of you;love
+so sweet of you bro;love
+that is so sweet of you;love
+xoxo;love
+xoxo bro;love
+that is xoxo;love
+crush;love
+crush bro;love
+that is crush;love
+bae;love
+bae bro;love
+that is bae;love
+miss you jaan;love
+miss you jaan bro;love
+that is miss you jaan;love
+you are precious;love
+you are precious bro;love
+that is you are precious;love
+heart eyes;love
+heart eyes bro;love
+that is heart eyes;love
+so cute;love
+so cute bro;love
+that is so cute;love
+cutie;love
+cutie bro;love
+that is cutie;love
+i love this;love
+i love this bro;love
+that is i love this;love
+love u sm;love
+love u sm bro;love
+that is love u sm;love
+sending hugs;love
+sending hugs bro;love
+that is sending hugs;love
+my fav person;love
+my fav person bro;love
+that is my fav person;love
+forever yours;love
+forever yours bro;love
+that is forever yours;love
+so lovely;love
+so lovely bro;love
+that is so lovely;love
+darling;love
+darling bro;love
+that is darling;love
+sweetheart;love
+sweetheart bro;love
+that is sweetheart;love
+in love;love
+in love bro;love
+that is in love;love
+scared;fear
+scared bro;fear
+that is scared;fear
+scary;fear
+scary bro;fear
+that is scary;fear
+im scared;fear
+im scared bro;fear
+that is im scared;fear
+so nervous;fear
+so nervous bro;fear
+that is so nervous;fear
+anxious;fear
+anxious bro;fear
+that is anxious;fear
+panicking;fear
+panicking bro;fear
+that is panicking;fear
+omg help;fear
+omg help bro;fear
+that is omg help;fear
+creepy;fear
+creepy bro;fear
+that is creepy;fear
+terrified;fear
+terrified bro;fear
+that is terrified;fear
+afraid;fear
+afraid bro;fear
+that is afraid;fear
+worried;fear
+worried bro;fear
+that is worried;fear
+freaking out;fear
+freaking out bro;fear
+that is freaking out;fear
+so tense;fear
+so tense bro;fear
+that is so tense;fear
+spooky;fear
+spooky bro;fear
+that is spooky;fear
+shaking;fear
+shaking bro;fear
+that is shaking;fear
+dont leave me alone;fear
+dont leave me alone bro;fear
+that is dont leave me alone;fear
+im dead scared;fear
+im dead scared bro;fear
+that is im dead scared;fear
+frightened;fear
+frightened bro;fear
+that is frightened;fear
+feeling uneasy;fear
+feeling uneasy bro;fear
+that is feeling uneasy;fear
+paranoid;fear
+paranoid bro;fear
+that is paranoid;fear
+horror;fear
+horror bro;fear
+that is horror;fear
+nervous af;fear
+nervous af bro;fear
+that is nervous af;fear
+help me;fear
+help me bro;fear
+that is help me;fear
+stressed about results;fear
+stressed about results bro;fear
+that is stressed about results;fear
+wow;surprise
+wow bro;surprise
+that is wow;surprise
+omg;surprise
+omg bro;surprise
+that is omg;surprise
+whoa;surprise
+whoa bro;surprise
+that is whoa;surprise
+no way;surprise
+no way bro;surprise
+that is no way;surprise
+what;surprise
+what bro;surprise
+that is what;surprise
+for real;surprise
+for real bro;surprise
+that is for real;surprise
+seriously;surprise
+seriously bro;surprise
+that is seriously;surprise
+unbelievable;surprise
+unbelievable bro;surprise
+that is unbelievable;surprise
+shocked;surprise
+shocked bro;surprise
+that is shocked;surprise
+didnt expect that;surprise
+didnt expect that bro;surprise
+that is didnt expect that;surprise
+cant believe it;surprise
+cant believe it bro;surprise
+that is cant believe it;surprise
+holy cow;surprise
+holy cow bro;surprise
+that is holy cow;surprise
+wait what;surprise
+wait what bro;surprise
+that is wait what;surprise
+mind blown;surprise
+mind blown bro;surprise
+that is mind blown;surprise
+are you kidding;surprise
+are you kidding bro;surprise
+that is are you kidding;surprise
+oh my god;surprise
+oh my god bro;surprise
+that is oh my god;surprise
+plot twist;surprise
+plot twist bro;surprise
+that is plot twist;surprise
+unexpected;surprise
+unexpected bro;surprise
+that is unexpected;surprise
+woah dude;surprise
+woah dude bro;surprise
+that is woah dude;surprise
+speechless;surprise
+speechless bro;surprise
+that is speechless;surprise
+surprised;surprise
+surprised bro;surprise
+that is surprised;surprise
+stunned;surprise
+stunned bro;surprise
+that is stunned;surprise
+really;surprise
+really bro;surprise
+that is really;surprise
+out of nowhere;surprise
+out of nowhere bro;surprise
+that is out of nowhere;surprise
