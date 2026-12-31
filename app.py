@@ -1,9 +1,8 @@
-"""Emotion Analyzer. Run: py app.py  then open http://127.0.0.1:5000"""
 import string
 from pathlib import Path
 
 import pandas as pd
-from flask import Flask, jsonify, request, send_file
+import streamlit as st
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import make_pipeline, make_union
@@ -12,7 +11,6 @@ HERE = Path(__file__).parent
 
 
 def clean(text):
-    # Words are NOT shortened.
     text = text.lower().translate(str.maketrans("", "", string.punctuation))
     return " ".join(w for w in text.split() if not w.startswith(("http", "www")))
 
@@ -21,55 +19,36 @@ def load(name):
     return pd.read_csv(HERE / name, sep=";", header=None, names=["text", "emotion"])
 
 
-print("Training the model...")
-train, test, slang = load("train.txt"), load("test.txt"), load("slang_train.txt")
-extra = pd.DataFrame({"text": ["wohho", "wohoo", "woho", "omggg", "niceee"],
-                      "emotion": ["joy", "joy", "joy", "surprise", "joy"]})
-more = load("more_train.txt")
-data = pd.concat([train] + [slang, extra, more] * 3)
-
-# whole words + pieces of words
-model = make_pipeline(
-    make_union(TfidfVectorizer(), TfidfVectorizer(analyzer="char_wb", ngram_range=(2, 4))),
-    LogisticRegression(C=10, max_iter=2000),
-)
-model.fit(data.text.apply(clean), data.emotion)
-accuracy = model.score(test.text.apply(clean), test.emotion)
-print(f"Test accuracy: {accuracy:.1%}")
-
-app = Flask(__name__)
+@st.cache_resource(show_spinner="Training the model...")  # train once, not on every click
+def train_model():
+    extra = pd.DataFrame({"text": ["wohho", "wohoo", "woho", "omggg", "niceee"],
+                          "emotion": ["joy", "joy", "joy", "surprise", "joy"]})
+    new = [load("slang_train.txt"), extra, load("more_train.txt")]
+    data = pd.concat([load("train.txt")] + new * 3)
+    model = make_pipeline(
+        make_union(TfidfVectorizer(), TfidfVectorizer(analyzer="char_wb", ngram_range=(2, 4))),
+        LogisticRegression(C=10, max_iter=2000),
+    )
+    return model.fit(data.text.apply(clean), data.emotion)
 
 
-@app.get("/")
-def home():
-    return send_file(HERE / "index.html")
+st.title("Emotion Analyzer")
+st.write("Classifies English text into joy, sadness, anger, fear, love and surprise.")
+model = train_model()
 
+text = st.text_area("Text to analyze", placeholder="Example: im in love with her")
+if st.button("Analyze text", type="primary"):
+    cleaned = clean(text)
+    if not cleaned:
+        st.warning("Enter a sentence first.")
+    else:
+        probs = model.predict_proba([cleaned])[0]
+        scores = sorted(zip(model.classes_, probs.tolist()), key=lambda s: -s[1])
+        name, top = scores[0]
+        st.subheader(name.title())
+        if top < 0.5:
+            st.info("Low confidence: the model is unsure about this one.")
+        for emotion, p in scores:
+            st.progress(p, text=f"{emotion.title()}: {p:.1%}")
 
-@app.get("/info")
-def info():
-    return jsonify(accuracy=accuracy, train=len(train), test=len(test))
-
-
-@app.post("/predict")
-def predict():
-    text = clean((request.get_json(silent=True) or {}).get("text", ""))
-    row = model[0].transform([text])
-    if row.nnz == 0:
-        return jsonify(error="Enter an English word or sentence."), 400
-    probs = model.predict_proba([text])[0]
-    scores = sorted(zip(model.classes_, probs.tolist()), key=lambda s: -s[1])
-
-    # Which whole words pushed the model towards its top answer.
-    top = list(model.classes_).index(scores[0][0])
-    impact = row.multiply(model[1].coef_[top]).toarray()[0]
-    vocab = model[0].transformer_list[0][1].get_feature_names_out()
-    best = impact[:len(vocab)].argsort()[::-1][:5]
-    words = [str(vocab[i]) for i in best if impact[i] > 0]
-    return jsonify(scores=scores, words=words)
-
-
-if __name__ == "__main__":
-    import threading
-    import webbrowser
-    threading.Timer(1, webbrowser.open, ["http://127.0.0.1:5000"]).start()
-    app.run()
+st.caption("Disclaimer: predictions are automated estimates and may be wrong.")
