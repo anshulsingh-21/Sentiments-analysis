@@ -41,6 +41,10 @@ except LookupError:
     stop_words = set(stopwords.words("english"))
 
 
+# Keep the "not" words, so "not happy" does not become "happy"
+stop_words = set(stop_words) - {"not", "no", "nor"}
+
+
 def remove_stopwords(txt):
     return " ".join(w for w in txt.split() if w not in stop_words)
 
