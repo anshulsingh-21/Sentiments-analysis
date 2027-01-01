@@ -3,19 +3,55 @@ import string
 from pathlib import Path
 
 import joblib
+import nltk
 import pandas as pd
 from flask import Flask, jsonify, request, send_file
+from nltk.corpus import stopwords
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
-from sklearn.pipeline import make_pipeline, make_union
+from sklearn.pipeline import make_pipeline
 
 HERE = Path(__file__).parent
 
 
+# ---- Cleaning steps from my notebook (sentiments_analysis.ipynb) ----
+def remove_punctuation(text):
+    return text.translate(str.maketrans("", "", string.punctuation))
+
+
+def remove_num(txt):
+    return "".join(i for i in txt if not i.isdigit())
+
+
+def remove_links(txt):
+    words = txt.split()
+    return " ".join(w for w in words if not w.startswith("http") and not w.startswith("www."))
+
+
+def remove_emojis(txt):
+    return "".join(i for i in txt if i.isascii())
+
+
+NLTK_DIR = str(HERE / "nltk_data")
+nltk.data.path.append(NLTK_DIR)
+try:
+    stop_words = set(stopwords.words("english"))
+except LookupError:
+    nltk.download("stopwords", download_dir=NLTK_DIR)
+    stop_words = set(stopwords.words("english"))
+
+
+def remove_stopwords(txt):
+    return " ".join(w for w in txt.split() if w not in stop_words)
+
+
 def clean(text):
-    # Words are NOT shortened.
-    text = text.lower().translate(str.maketrans("", "", string.punctuation))
-    return " ".join(w for w in text.split() if not w.startswith(("http", "www")))
+    text = text.lower()
+    text = remove_punctuation(text)
+    text = remove_num(text)
+    text = remove_links(text)
+    text = remove_emojis(text)
+    return remove_stopwords(text)
 
 
 def load(name):
@@ -33,11 +69,8 @@ def train_model():
     more = load("more_train.txt")
     data = pd.concat([train] + [slang, extra, more] * 3)
 
-    # whole words + pieces of words
-    model = make_pipeline(
-        make_union(TfidfVectorizer(), TfidfVectorizer(analyzer="char_wb", ngram_range=(2, 4))),
-        LogisticRegression(C=10, max_iter=2000),
-    )
+    # Same steps as my notebook: TF-IDF, then Logistic Regression
+    model = make_pipeline(TfidfVectorizer(), LogisticRegression(max_iter=1000))
     model.fit(data.text.apply(clean), data.emotion)
     accuracy = model.score(test.text.apply(clean), test.emotion)
     print(f"Test accuracy: {accuracy:.1%}")
@@ -74,8 +107,8 @@ def predict():
     # Which whole words pushed the model towards its top answer.
     top = list(model.classes_).index(scores[0][0])
     impact = row.multiply(model[1].coef_[top]).toarray()[0]
-    vocab = model[0].transformer_list[0][1].get_feature_names_out()
-    best = impact[:len(vocab)].argsort()[::-1][:5]
+    vocab = model[0].get_feature_names_out()
+    best = impact.argsort()[::-1][:5]
     words = [str(vocab[i]) for i in best if impact[i] > 0]
     return jsonify(scores=scores, words=words)
 
